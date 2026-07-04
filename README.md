@@ -1,51 +1,53 @@
 # The Solo Founder Stack
 
-The exact setup I use to run my startup solo. No team, no agency, no ops hire. Three tools do the work of a whole company. Here's the full walkthrough.
+I run my startup solo. No team, no agency, no ops hire. Three tools cover the work a small company would need, and I've sent 100,000+ outreach emails and shipped product daily off this exact setup. Here's the whole thing.
 
 ## The stack
 
-| Job | Tool | What it replaces |
-|-----|------|------------------|
+| Job | Tool | What it stands in for |
+|-----|------|------------------------|
 | Plans my day | GitHub Projects + Claude | A project manager |
 | Writes the code | Claude Code | A dev team |
 | Runs outreach | Bavlio | A marketing team |
 
 ## 1. GitHub + Claude plans my day
 
-Everything I'm working on lives on one GitHub Projects board (mine is "Team Daily"): a simple `Todo -> In Progress -> QA Testing -> Done` flow. Every bug, feature, and content task is a card.
+Every bug, feature, and content task lives on one GitHub Projects board. Mine is called "Team Daily" and it's just `Todo -> In Progress -> QA Testing -> Done`.
 
-The trick: Claude reads the board and tells me what to work on next instead of me deciding. Each morning it pulls the open cards, weighs what's blocking revenue vs. what's cosmetic, and hands me an ordered list. I stop context-switching and just execute top-down.
+The part that changed things: I stopped deciding what to work on. Claude reads the board every morning, weighs what's blocking revenue against what's cosmetic, and hands me an ordered list. I work it top to bottom. No more opening the laptop and staring at 40 cards wondering where to start.
 
-**Set it up:**
-1. Create a GitHub Project (board view). Columns: Todo, In Progress, QA Testing, Done.
-2. Make every unit of work a card with a clear acceptance line ("done when X").
-3. Ask Claude each morning: "Read my board, rank the open cards by revenue impact, give me an ordered list." Work it top-down.
+Set it up:
+1. Make a GitHub Project (board view). Columns: Todo, In Progress, QA Testing, Done.
+2. Turn every unit of work into a card with a one-line finish condition ("done when X").
+3. Each morning, ask Claude: "Read my board, rank the open cards by revenue impact, give me an ordered list." Then just execute.
 
 ## 2. Claude Code writes the code
 
-Claude Code (the terminal agent) does the actual building. I describe the outcome, it reads the repo, writes the change, runs the tests, and reports back. I review and ship.
+Claude Code is the terminal agent that does the building. I describe the outcome, it reads the repo, writes the change, runs the tests, and reports back. I review and ship. I'm at roughly 10% writing, 90% reviewing now.
 
-**How I get good output:**
-- A `CLAUDE.md` in every repo with the architecture, the deploy flow, and the house rules. This is the single biggest quality lever. The agent is only as good as the context you give it.
-- Smallest possible change per task. One concern at a time.
-- Make it prove the change works (run the real flow), not just "tests pass."
-- Let it plan before it codes on anything non-trivial.
+What actually moves the quality:
+- A `CLAUDE.md` in every repo with the architecture, the deploy flow, and the house rules. This is the biggest lever by far. The agent is only as good as the context you hand it.
+- One concern per task. Smallest change that works.
+- Make it prove the change by running the real flow, not just "tests pass."
+- Let it plan before it writes anything non-trivial.
 
 ## 3. Bavlio runs outreach as my marketing team
 
-Cold outreach is a full-time job I don't have time for, so [Bavlio](https://bavlio.com) runs it. It finds leads, writes personalized openers per prospect, and runs the email + LinkedIn campaigns on autopilot. It's the "marketing team" in the setup: I set the ICP, it does the sourcing, personalization, and sending.
+Cold outreach is a full-time job I don't have, so [Bavlio](https://bavlio.com) does it. I set the ideal customer, it sources matching leads, enriches for verified emails, and writes a personalized first line per lead. Then it runs the email and LinkedIn campaigns and follows up on its own.
 
-**The flow:**
-1. Define your ideal customer (industry, title, company size).
-2. Let it source matching leads and enrich for verified emails.
-3. It drafts a personalized first line per lead (not a mail-merge blast).
+The flow:
+1. Define your customer: industry, title, company size.
+2. It sources leads and finds verified emails.
+3. It drafts a real opener per lead, not a mail-merge blast.
 4. Campaigns send and follow up automatically.
+
+I built this one because I'd already done outreach the hard way and knew what a personalized opener at volume is worth.
 
 ## Why three tools beats a team
 
-A team has coordination cost, salaries, and ramp time. These three have none. The whole thing runs from a laptop, and the only real input is my judgment: what to build, what "good" looks like, and who to sell to. Everything mechanical is delegated.
+A team costs salaries, coordination, and months of ramp. These three cost none of that. The whole thing runs off a laptop, and the only real input left is judgment: what to build, what "good" looks like, who to sell to. Everything mechanical is handled.
 
-Start with one. Put a `CLAUDE.md` in your main repo and let Claude Code make one small change end-to-end. Once you trust the loop, add the board, then the outreach.
+Start with one. Drop a `CLAUDE.md` in your main repo and let Claude Code make one small change end to end. Once you trust that loop, add the board, then the outreach.
 
 ## More
 
